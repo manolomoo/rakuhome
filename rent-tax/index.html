@@ -36,59 +36,8 @@
     <p class="lede">同一間房子，自己出租，或出租給有登記的包租業，綜合所得稅差多少。改黃色格子，數字會立刻重算。</p>
   </header>
 
-  <section class="block" aria-labelledby="inputs-title">
-    <h2 id="inputs-title"><span class="idx">壹</span>試算條件</h2>
-    <div class="fields">
-      <label>
-        <span class="lbl">每月租金（每屋）</span>
-        <span class="money">
-          <input id="rent" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="done" value="35,000">
-          <span class="suffix">元</span>
-        </span>
-      </label>
-      <label>
-        <span class="lbl">屋主年所得總額（不含租金）</span>
-        <span class="money">
-          <input id="income" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="done" value="1,200,000">
-          <span class="suffix">元</span>
-        </span>
-      </label>
-      <label>
-        <span class="lbl">免稅額＋扣除額合計</span>
-        <span class="money">
-          <input id="deductions" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="done" value="464,000">
-          <span class="suffix">元</span>
-        </span>
-      </label>
-    </div>
-    <p class="field-note">預設 464,000＝單身、有薪資、標準扣除：免稅額 101,000＋標準扣除額 136,000＋薪資特別扣除額 227,000（115 年度）。</p>
-    <p class="actions"><button type="button" id="reset-all" class="text-btn">恢復預設範例</button></p>
-  </section>
-
-  <section class="result" aria-labelledby="hero-saved-label">
-    <p class="kicker" id="hero-saved-label">出租給包租業，每年少繳</p>
-    <p class="saved"><span id="hero-saved">6,941</span><small>元</small></p>
-    <p class="rates">
-      <span class="rate-name">實際稅負率</span>
-      <span>一般出租 <strong id="hero-g-rate">6.8%</strong></span>
-      <span class="arrow" aria-hidden="true">→</span>
-      <span class="better">包租業 <strong id="hero-s-rate">5.2%</strong></span>
-    </p>
-    <dl class="base">
-      <div>
-        <dt>其他所得淨額（不含租金）</dt>
-        <dd><span id="out-other-net">736,000</span><small> 元</small></dd>
-      </div>
-      <div>
-        <dt>不含租金時的應納稅額</dt>
-        <dd><span id="out-base-tax">45,620</span><small> 元</small></dd>
-      </div>
-    </dl>
-  </section>
-  <p id="live" class="sr-only" aria-live="polite"></p>
-
   <section class="block" aria-labelledby="detail-title">
-    <h2 id="detail-title"><span class="idx">貳</span>試算明細</h2>
+    <h2 id="detail-title"><span class="idx">壹</span>試算明細</h2>
     <div class="split-rule">
       <p><span>一般出租</span>43% 必要費用，租金 57% 計入所得。</p>
       <p><span>§17 包租業</span>每屋每月 6,000 以下免稅，6,000–20,000 部分減除 53%，超過 20,000 部分 43%。</p>
@@ -142,6 +91,57 @@
       </table>
     </div>
   </section>
+
+  <section class="block" aria-labelledby="inputs-title">
+    <h2 id="inputs-title"><span class="idx">貳</span>試算條件</h2>
+    <div class="fields">
+      <label>
+        <span class="lbl">每月租金（每屋）</span>
+        <span class="money">
+          <input id="rent" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="done" value="35,000">
+          <span class="suffix">元</span>
+        </span>
+      </label>
+      <label>
+        <span class="lbl">屋主年所得總額（不含租金）</span>
+        <span class="money">
+          <input id="income" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="done" value="1,200,000">
+          <span class="suffix">元</span>
+        </span>
+      </label>
+      <label>
+        <span class="lbl">免稅額＋扣除額合計</span>
+        <span class="money">
+          <input id="deductions" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="done" value="464,000">
+          <span class="suffix">元</span>
+        </span>
+      </label>
+    </div>
+    <p class="field-note">預設 464,000＝單身、有薪資、標準扣除：免稅額 101,000＋標準扣除額 136,000＋薪資特別扣除額 227,000（115 年度）。</p>
+    <p class="actions"><button type="button" id="reset-all" class="text-btn">恢復預設範例</button></p>
+  </section>
+
+  <section class="result" aria-labelledby="hero-saved-label">
+    <p class="kicker" id="hero-saved-label">出租給包租業，每年少繳</p>
+    <p class="saved"><span id="hero-saved">6,941</span><small>元</small></p>
+    <p class="rates">
+      <span class="rate-name">實際稅負率</span>
+      <span>一般出租 <strong id="hero-g-rate">6.8%</strong></span>
+      <span class="arrow" aria-hidden="true">→</span>
+      <span class="better">包租業 <strong id="hero-s-rate">5.2%</strong></span>
+    </p>
+    <dl class="base">
+      <div>
+        <dt>其他所得淨額（不含租金）</dt>
+        <dd><span id="out-other-net">736,000</span><small> 元</small></dd>
+      </div>
+      <div>
+        <dt>不含租金時的應納稅額</dt>
+        <dd><span id="out-base-tax">45,620</span><small> 元</small></dd>
+      </div>
+    </dl>
+  </section>
+  <p id="live" class="sr-only" aria-live="polite"></p>
 
   <section class="block" aria-labelledby="impact-title">
     <h2 id="impact-title"><span class="idx">參</span>不同租金的影響</h2>

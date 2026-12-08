@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>房東租賃所得試算（一般出租 vs 出租包租業）｜樂房東京不動產</title>
+<meta name="description" content="比較一般出租（43% 必要費用）與出租給包租業（租賃住宅市場發展及管理條例 §17）的綜合所得稅。115 年度累進稅率，數字隨輸入即時更新。">
+<meta name="theme-color" content="#24344d">
+<link rel="canonical" href="https://raku.thefun.com.tw/rent-tax/">
+<meta property="og:title" content="房東租賃所得試算｜樂房東京不動產">
+<meta property="og:description" content="一般出租與出租給包租業（租賃住宅市場發展及管理條例 §17）的所得稅比較。115 年度累進稅率。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raku.thefun.com.tw/rent-tax/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="樂房東京不動產">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header class="mast">
+    <div class="mast-top">
+      <a class="brand" href="/" aria-label="樂房東京不動產，回到首頁">
+        <span class="hanko" aria-hidden="true">樂</span>
+        <span class="brand-text">
+          <span class="brand-name">樂房東京不動產</span>
+          <span class="brand-guide">小僧帶路</span>
+        </span>
+      </a>
+      <p class="year"><span data-year-label>115 年度</span><span class="year-sub">綜合所得稅</span></p>
+    </div>
+    <h1>房東租賃所得試算</h1>
+    <p class="lede">同一間房子，自己出租，或出租給有登記的包租業，綜合所得稅差多少。改黃色格子，數字會立刻重算。</p>
+  </header>
+
+  <section class="block" aria-labelledby="inputs-title">
+    <h2 id="inputs-title"><span class="idx">壹</span>試算條件</h2>
+    <div class="fields">
+      <label>
+        <span class="lbl">每月租金（每屋）</span>
+        <span class="money">
+          <input id="rent" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="done" value="35,000">
+          <span class="suffix">元</span>
+        </span>
+      </label>
+      <label>
+        <span class="lbl">屋主年所得總額（不含租金）</span>
+        <span class="money">
+          <input id="income" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="done" value="1,200,000">
+          <span class="suffix">元</span>
+        </span>
+      </label>
+      <label>
+        <span class="lbl">免稅額＋扣除額合計</span>
+        <span class="money">
+          <input id="deductions" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="done" value="464,000">
+          <span class="suffix">元</span>
+        </span>
+      </label>
+    </div>
+    <p class="field-note">預設 464,000＝單身、有薪資、標準扣除：免稅額 101,000＋標準扣除額 136,000＋薪資特別扣除額 227,000（115 年度）。</p>
+    <p class="actions"><button type="button" id="reset-all" class="text-btn">恢復預設範例</button></p>
+  </section>
+
+  <section class="result" aria-labelledby="hero-saved-label">
+    <p class="kicker" id="hero-saved-label">出租給包租業，每年少繳</p>
+    <p class="saved"><span id="hero-saved">6,941</span><small>元</small></p>
+    <p class="rates">
+      <span class="rate-name">實際稅負率</span>
+      <span>一般出租 <strong id="hero-g-rate">6.8%</strong></span>
+      <span class="arrow" aria-hidden="true">→</span>
+      <span class="better">包租業 <strong id="hero-s-rate">5.2%</strong></span>
+    </p>
+    <dl class="base">
+      <div>
+        <dt>其他所得淨額（不含租金）</dt>
+        <dd><span id="out-other-net">736,000</span><small> 元</small></dd>
+      </div>
+      <div>
+        <dt>不含租金時的應納稅額</dt>
+        <dd><span id="out-base-tax">45,620</span><small> 元</small></dd>
+      </div>
+    </dl>
+  </section>
+  <p id="live" class="sr-only" aria-live="polite"></p>
+
+  <section class="block" aria-labelledby="detail-title">
+    <h2 id="detail-title"><span class="idx">貳</span>試算明細</h2>
+    <div class="split-rule">
+      <p><span>一般出租</span>43% 必要費用，租金 57% 計入所得。</p>
+      <p><span>§17 包租業</span>每屋每月 6,000 以下免稅，6,000–20,000 部分減除 53%，超過 20,000 部分 43%。</p>
+    </div>
+    <div class="table-scroll">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th scope="col">項目</th>
+            <th scope="col">一般出租（43%）</th>
+            <th scope="col">出租給包租業（§17）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">每月應稅租金</th>
+            <td id="g-monthly">19,950</td>
+            <td id="s-monthly">15,130</td>
+          </tr>
+          <tr>
+            <th scope="row">全年應稅租金</th>
+            <td id="g-annual">239,400</td>
+            <td id="s-annual">181,560</td>
+          </tr>
+          <tr>
+            <th scope="row">綜合所得淨額<br class="narrow">（含租金）</th>
+            <td id="g-net">975,400</td>
+            <td id="s-net">917,560</td>
+          </tr>
+          <tr>
+            <th scope="row">適用最高級距</th>
+            <td id="g-bracket">12%</td>
+            <td id="s-bracket">12%</td>
+          </tr>
+          <tr>
+            <th scope="row">應納稅額（含租金）</th>
+            <td id="g-tax">74,348</td>
+            <td id="s-tax">67,407</td>
+          </tr>
+          <tr class="punch">
+            <th scope="row">因租金多繳的稅</th>
+            <td id="g-extra">28,728</td>
+            <td id="s-extra">21,787</td>
+          </tr>
+          <tr class="punch">
+            <th scope="row">租金的實際稅負率</th>
+            <td id="g-rate">6.8%</td>
+            <td id="s-rate">5.2%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="impact-title">
+    <h2 id="impact-title"><span class="idx">參</span>不同租金的影響</h2>
+    <p class="section-lead">屋主其他所得淨額依上方試算。每一列的每月租金可以自己改。每月超過 20,000 之後，兩種方式超出的部分都按 57% 計入；若兩邊落在同一級距，少繳的稅就不再增加。</p>
+    <div class="table-scroll">
+      <table class="impact">
+        <thead>
+          <tr>
+            <th scope="col">每月<br>租金</th>
+            <th scope="col">一般出租<br>多繳稅</th>
+            <th scope="col">§17<br>多繳稅</th>
+            <th scope="col">§17<br>每年少繳</th>
+          </tr>
+        </thead>
+        <tbody id="impact-body"></tbody>
+      </table>
+    </div>
+    <p class="actions"><button type="button" id="reset-rents" class="text-btn">恢復這張表的預設租金</button></p>
+  </section>
+
+  <section class="block" aria-labelledby="bracket-title">
+    <h2 id="bracket-title"><span class="idx">肆</span><span data-year-label>115 年度</span>課稅級距</h2>
+    <p class="section-lead">稅額＝綜合所得淨額 × 稅率 − 累進差額。色條標出這次試算用到的級距。</p>
+    <div class="table-scroll">
+      <table class="brackets">
+        <caption id="bracket-note">115 年度綜合所得稅課稅級距（2027 年 5 月申報適用，財政部 2025/11/27 公告）。</caption>
+        <thead>
+          <tr>
+            <th scope="col">所得淨額下限</th>
+            <th scope="col">所得淨額上限</th>
+            <th scope="col">稅率</th>
+            <th scope="col">累進差額</th>
+          </tr>
+        </thead>
+        <tbody id="bracket-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="notes-title">
+    <h2 id="notes-title"><span class="idx">伍</span>說明</h2>
+    <ol class="notes">
+      <li>只要改黃色格子：每月租金、屋主其他年所得、免稅額＋扣除額。其餘自動計算；下方不同租金的每月租金也可以自己改。</li>
+      <li>免稅額＋扣除額合計預設 464,000＝單身、有薪資、用標準扣除：免稅額 101,000＋標準扣除額 136,000＋薪資特別扣除額 227,000（115 年度）。有配偶、扶養親屬或列舉扣除請自行調整。</li>
+      <li>一般出租：租金 57% 計入所得（43% 必要費用）。§17：個人屋主出租給有登記的包租業轉租、約定居住一年以上；每屋每月 6,000 以下免稅，6,000–20,000 部分減除 53%，超過 20,000 部分 43%。§17 優惠至 2028/6/26。</li>
+      <li>稅額用累進稅率完整計算（見下方級距表）。「因租金多繳的稅」＝含租金應納稅額－不含租金應納稅額，即租金真正造成的稅負。</li>
+      <li>拆單付款只影響預扣，計稅看每屋每月租金總額。已預扣的 10% 可抵繳，不影響這裡的稅負。</li>
+      <li>僅為估算，未含基本稅額、股利合併計稅等情況；實際以國稅局核定為準。</li>
+    </ol>
+  </section>
+
+  <footer class="foot">
+    <p class="foot-brand"><span class="hanko hanko-sm" aria-hidden="true">樂</span>樂房東京不動產 · 小僧帶路</p>
+    <p>40757 台中市西屯區市政路500號19樓之7<br>中市仲商證字第E0258號</p>
+    <p>僅為估算，實際以國稅局核定為準。</p>
+    <p><a href="/">回到樂房首頁</a></p>
+  </footer>
+</div>
+<noscript><p class="noscript">請開啟 JavaScript，試算才會跟著輸入更新。上面的數字是預設範例。</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

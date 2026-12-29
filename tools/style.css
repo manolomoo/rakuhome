@@ -184,6 +184,7 @@ h1::after {
 .t-invest .stub { background: var(--stub-invest); }
 .t-poker  .stub { background: var(--stub-poker); }
 .t-spots  .stub { background: var(--stub-spots); }
+.t-movie  .stub { background: #7a2e3a; }
 
 /* punched edge between stub and body */
 .stub::after {

@@ -694,6 +694,15 @@
         return { json: json, error: false };
       }, function () {
         return { json: null, error: true };
+      }),
+      statusReq.then(function (json) {
+        var files = json && json.files;
+        var normal = files && typeof files === 'object' && !Array.isArray(files) &&
+          Object.keys(files).every(function (key) { return Array.isArray(files[key]); }) &&
+          Object.keys(files).some(function (key) { return files[key].length > 0; });
+        return normal || isDemo() ? null : getJson('data/status-backup.json');
+      }).catch(function () {
+        return isDemo() ? null : getJson('data/status-backup.json').catch(function () { return null; });
       })
     ]).then(function (loaded) {
       var wardsJson = loaded[0];
@@ -703,12 +712,42 @@
       var lootWrap = loaded[4];
       var wards = Array.isArray(wardsJson && wardsJson.wards) ? wardsJson.wards.map(normWard) : [];
       var statusJson = statusWrap.json || {};
+      var statusFallback = false;
+      if (!isDemo()) {
+        var statusCacheKey = 'rakuhome-spots-last-good-status-v1';
+        var hasPhotos = function (data) {
+          if (!data || !data.files || typeof data.files !== 'object' || Array.isArray(data.files)) return false;
+          var values = Object.keys(data.files).map(function (key) { return data.files[key]; });
+          return values.every(Array.isArray) && values.some(function (files) { return files.length > 0; });
+        };
+        if (hasPhotos(statusJson)) {
+          try { localStorage.setItem(statusCacheKey, JSON.stringify(statusJson)); } catch (err) {}
+        } else {
+          var fallbackStatus = loaded[5];
+          try {
+            var cachedStatus = JSON.parse(localStorage.getItem(statusCacheKey) || 'null');
+            if (hasPhotos(cachedStatus)) {
+              if (!hasPhotos(fallbackStatus) ||
+                  Date.parse(cachedStatus.updated) >= Date.parse(fallbackStatus.updated) ||
+                  !Date.parse(fallbackStatus.updated)) {
+                fallbackStatus = cachedStatus;
+              }
+            }
+          } catch (err) {}
+          if (hasPhotos(fallbackStatus)) {
+            statusJson = fallbackStatus;
+            statusFallback = true;
+            statusWrap.error = false;
+          }
+        }
+      }
       model = {
         wards: wards,
         updated: Object.prototype.hasOwnProperty.call(statusJson, 'updated') ? statusJson.updated : null,
         files: statusJson.files && typeof statusJson.files === 'object' ? statusJson.files : {},
         scans: Array.isArray(statusJson.scans) ? statusJson.scans : [],
         statusError: statusWrap.error,
+        statusFallback: statusFallback,
         titlesError: titlesWrap.error,
         titles: titlesWrap.error ? null : normTitles(titlesWrap.json),
         rpgError: rpgWrap.error || typeof globalThis.SpotsRpg === 'undefined',
@@ -762,6 +801,8 @@
     var html = '';
     if (model.demo) {
       html += '<p class="banner demo">示範模式：進度是模擬的雲端偵測結果，只存在這次開啟的畫面。</p>';
+    } else if (model.statusFallback) {
+      html += '<p class="banner">最新的照片掃描結果異常，目前顯示上一次正常的照片紀錄。</p>';
     } else if (model.statusError) {
       html += '<p class="banner">偵測狀態讀取失敗，燈號暫時無法更新。</p>';
     }

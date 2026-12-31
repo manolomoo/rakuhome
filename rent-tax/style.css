@@ -411,6 +411,15 @@ thead th {
   vertical-align: bottom;
 }
 
+.compare { table-layout: fixed; }
+.compare th:nth-child(1) { width: 38%; }
+
+.compare td {
+  font-size: 1.35em;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
 .compare th:nth-child(3),
 .compare td:nth-child(3),
 .impact th:nth-child(4),
@@ -423,6 +432,16 @@ thead th {
 .compare .punch td {
   background: var(--pine-soft);
   border-bottom-color: #cfe3d6;
+}
+
+.compare .punch th {
+  font-size: 1.08em;
+  font-weight: 700;
+}
+
+.compare .punch td {
+  font-size: 1.62em;
+  font-weight: 700;
 }
 
 .impact { table-layout: fixed; }
